@@ -357,11 +357,12 @@ body.view-projects-only section[data-reveal]:not(#projects) {
 .project-image {
     display: block;
     width: 100%;
+    height: auto;
     max-height: 420px;
     object-fit: contain;
     margin-bottom: 1.5rem;
     border-radius: 10px;
-    background: #eef5ff;
+    background: transparent;
 }
 
 .project-card-header {
@@ -1001,7 +1002,9 @@ body.view-projects-only section[data-reveal]:not(#projects) {
     }
 
     .project-image {
-        height: 200px;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
     }
 
     .portfolio-services {
@@ -1067,7 +1070,9 @@ body.view-projects-only section[data-reveal]:not(#projects) {
     }
 
     .project-image {
-        height: 180px;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
     }
 
     .project-overlay h3 {
