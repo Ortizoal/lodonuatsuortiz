@@ -51,6 +51,7 @@ function setView(viewClass, targetId = null) {
         'view-experience-only',
         'view-education-only',
         'view-projects-only'
+        ,'view-services-only'
     ];
 
     document.body.classList.remove(...views);
@@ -92,6 +93,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
         if (targetId === 'projects') {
             setView('view-projects-only', 'projects');
+            return;
+        }
+        if (targetId === 'services') {
+            setView('view-services-only', 'services');
             return;
         }
         if (targetId === 'contact') {
@@ -146,6 +151,19 @@ if (contactForm) {
 
         // Reset form
         contactForm.reset();
+    });
+}
+
+// Start-project CTA: open the inquiry form ready for a project brief.
+const startProjectButton = document.querySelector('.start-project-btn');
+if (startProjectButton) {
+    startProjectButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        setView('view-contact-only', 'contact');
+        const subject = document.getElementById('subject');
+        const name = document.getElementById('name');
+        if (subject && !subject.value) subject.value = 'New website or web application project';
+        setTimeout(() => name?.focus(), 500);
     });
 }
 

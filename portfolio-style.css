@@ -304,6 +304,10 @@ body.view-education-only section[data-reveal]:not(#education) {
     display: none;
 }
 
+body.view-services-only section[data-reveal]:not(#services) {
+    display: none;
+}
+
 body.view-projects-only section[data-reveal]:not(#projects) {
     display: none;
 }
