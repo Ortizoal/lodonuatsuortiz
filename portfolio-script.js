@@ -189,7 +189,7 @@ if (startProjectButton) {
 }
 
 // Success Message
-function showSuccessMessage() {
+function showSuccessMessage(text = 'Thank you! I\'ll get back to you soon.') {
     const message = document.createElement('div');
     message.style.cssText = `
         position: fixed;
@@ -204,7 +204,7 @@ function showSuccessMessage() {
         animation: slideInRight 0.5s ease;
         font-weight: 600;
     `;
-    message.textContent = '✓ Thank you! I\'ll get back to you soon.';
+    message.textContent = `✓ ${text}`;
     document.body.appendChild(message);
 
     setTimeout(() => {
