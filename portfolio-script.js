@@ -130,6 +130,27 @@ if (heroGetInTouch) {
 
 // Contact Form Handler
 const contactForm = document.getElementById('contactForm');
+const paystackButton = document.getElementById('paystackButton');
+if (paystackButton) {
+    paystackButton.addEventListener('click', async () => {
+        const email = document.getElementById('email')?.value.trim();
+        const amount = document.getElementById('depositAmount')?.value;
+        const subject = document.getElementById('subject')?.value.trim();
+        if (!email || !amount) return showSuccessMessage('Enter your email and agreed deposit amount first.');
+        paystackButton.disabled = true;
+        paystackButton.textContent = 'Preparing secure checkout...';
+        try {
+            const response = await fetch('/api/paystack/initialize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, amount, projectType: subject }) });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'Unable to start payment');
+            window.location.href = data.authorization_url;
+        } catch (error) {
+            showSuccessMessage(error.message);
+            paystackButton.disabled = false;
+            paystackButton.textContent = 'Pay project deposit';
+        }
+    });
+}
 if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();

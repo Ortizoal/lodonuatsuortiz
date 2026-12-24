@@ -534,7 +534,13 @@
                         <textarea id="message" name="message" rows="5" required></textarea>
                     </div>
 
+                    <div class="form-group">
+                        <label for="depositAmount">Deposit amount (GHS)</label>
+                        <input type="number" id="depositAmount" name="depositAmount" min="1" step="1" placeholder="Enter agreed deposit amount">
+                    </div>
+
                     <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="button" id="paystackButton" class="btn btn-secondary">Pay project deposit</button>
                     <p class="form-note">I'll get back to you as soon as possible!</p>
                 </form>
             </div>
