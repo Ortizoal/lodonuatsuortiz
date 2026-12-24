@@ -145,7 +145,7 @@ if (paystackButton) {
             if (!response.ok) throw new Error(data.error || 'Unable to start payment');
             window.location.href = data.authorization_url;
         } catch (error) {
-            showSuccessMessage(error.message);
+            window.alert(`Paystack checkout error: ${error.message}`);
             paystackButton.disabled = false;
             paystackButton.textContent = 'Pay project deposit';
         }
