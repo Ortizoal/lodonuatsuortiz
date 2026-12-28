@@ -54,19 +54,19 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
-                <span class="logo-icon">O</span>
+            <a href="#home" class="logo" aria-label="Ortiz home">
+                <span class="logo-icon" aria-hidden="true">O</span>
                 <span class="logo-text">Ortiz</span>
-            </div>
-            <ul class="nav-menu">
+            </a>
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -364,6 +364,7 @@
                         Built with secure authentication, real-time Firestore data, protected API access,
                         interactive visualizations, drag-and-drop scheduling, and offline support.
                     </p>
+                    <a href="https://ist-connect.vercel.app/" class="btn btn-secondary project-live-link" target="_blank" rel="noopener noreferrer">View Live Site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                 </article>
 
                 <article class="project-card">

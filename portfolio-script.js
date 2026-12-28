@@ -24,6 +24,24 @@ navLinks.forEach(link => {
     });
 });
 
+// Close mobile menu on outside click or Escape key
+document.addEventListener('click', (e) => {
+    if (navMenu && navMenu.classList.contains('active') && !e.target.closest('.navbar')) {
+        navMenu.classList.remove('active');
+        if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        if (hamburger) {
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.focus();
+        }
+    }
+});
+
 // Active nav link highlight on scroll
 window.addEventListener('scroll', () => {
     let current = '';

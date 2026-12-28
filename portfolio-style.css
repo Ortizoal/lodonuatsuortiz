@@ -106,6 +106,17 @@ body {
     color: orange;
 }
 
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: orange;
+    transition: width 0.25s ease;
+}
+
 .nav-link:hover::after,
 .nav-link.active::after {
     width: 100%;
@@ -124,8 +135,21 @@ body {
     width: 25px;
     height: 3px;
     background: white;
-    margin: 5px 0;
-    transition: var(--transition);
+    border-radius: 2px;
+    margin: 3.5px 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.hamburger[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.hamburger[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
 }
 
 /* Hero Section */
@@ -1103,37 +1127,48 @@ body.view-projects-only section[data-reveal]:not(#projects) {
     }
 
     .nav-menu {
-        position: fixed;
+        position: absolute;
         left: -100%;
-        top: 70px;
+        top: 100%;
         flex-direction: column;
         background-color: var(--primary-dark);
         width: 100%;
         text-align: center;
-        transition: 0.3s;
+        transition: left 0.3s ease;
         gap: 0;
-        padding: 2rem 0;
+        padding: 0.5rem 0;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     }
 
     .nav-menu.active {
         left: 0;
     }
 
-    .nav-link {
-        padding: 1.05rem 1.25rem;
+    .nav-menu li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-menu li:last-child {
         border-bottom: none;
+    }
+
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: 0.95rem 1.25rem;
         font-size: 1rem;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0;
         color: rgba(255, 255, 255, 0.96);
+    }
+
+    .nav-link::after {
+        display: none;
     }
 }
 
 @media (max-width: 480px) {
-    .nav-menu {
-        padding: 1.25rem 0;
-    }
-
     .nav-link {
         font-size: 1.05rem;
         padding: 1rem 1.25rem;
