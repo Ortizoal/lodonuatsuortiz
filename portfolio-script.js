@@ -413,46 +413,47 @@ if (navigator.userAgent.match(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobil
 class TranquilityChatbot {
     constructor() {
         this.knowledgeBase = {
-            name: 'Ortiz',
-            greetings: ['hello', 'hi', 'hey', 'greetings', 'how are you', 'what\'s up'],
+            greetings: ['hello', 'hi', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening', 'how are you', "what's up", 'whats up', 'yo'],
+            thanks: ['thank you', 'thanks', 'appreciate', 'grateful', 'cheers'],
+            goodbye: ['bye', 'goodbye', 'see you', 'later', 'take care'],
             education: {
-                current: 'Accra Technical University - B.Tech in Applied Informatics (Level 300)',
-                previous: 'Keta Senior High School - General Science',
-                trigger: ['education', 'school', 'university', 'degree', 'study', 'studies']
+                current: 'Accra Technical University — B.Tech in Applied Informatics (Level 300, in progress)',
+                previous: 'Keta Senior High School — General Science',
+                trigger: ['education', 'school', 'university', 'college', 'degree', 'study', 'studies', 'student', 'atu', 'accra technical', 'keta', 'shs']
             },
             skills: {
                 programming: ['C Programming', 'HTML', 'CSS', 'JavaScript', 'C++', 'SQL'],
                 design: ['Graphic Design', 'UI/UX Design', 'Branding'],
-                specializations: ['Artificial Intelligence', 'Problem Solving', 'Microsoft Office'],
-                trigger: ['skills', 'expertise', 'proficiency', 'ability', 'programming', 'design']
+                specializations: ['Artificial Intelligence', 'Microsoft Office', 'Problem Solving'],
+                trigger: ['skill', 'skills', 'expertise', 'proficiency', 'ability', 'abilities', 'programming', 'coding', 'languages', 'tech stack', 'stack', 'design', 'tools']
             },
             experience: {
-                agentcon: 'AgentCon Volunteer (2025) - Event Coordinator & Attendee Support',
-                telecel: 'Customer Service Representative (2025) - Telecel Ghana',
-                istsa: 'Public Relations Officer (Previous) - Information Systems & Technology Student\'s Association',
-                vicePresident: 'Vice President (Current) - Information Systems & Technology Students Association: won the 2026 election after launching a campaign for the position, built relationships with other student associations, oversaw committee activities, and organized student-benefit programs',
-                tutor: 'Programming Tutor (Ongoing) - C Programming Language',
-                trigger: ['experience', 'work', 'job', 'position', 'role', 'volunteered', 'volunteer']
+                vicePresident: 'Vice President (Current) — ISTSA: won the 2026 election, built partnerships with other student associations, oversaw committee activities, and helped organize student-benefit programs.',
+                istsa: 'Public Relations Officer (Previous) — ISTSA: led communications, community engagement, social media, and digital marketing.',
+                tutor: 'C Programming Tutor (Ongoing): teaches programming fundamentals, debugging, and core C concepts with custom exercises and 1-on-1 mentoring.',
+                agentcon: 'AgentCon Volunteer (2025): Event Coordinator & Attendee Support.',
+                telecel: 'Customer Service Representative (2025) — Telecel Ghana: handled SIM registration, regulatory compliance, and customer support.',
+                trigger: ['experience', 'work', 'job', 'position', 'role', 'roles', 'leadership', 'volunteer', 'volunteered', 'agentcon', 'telecel', 'istsa', 'tutor', 'vice president', 'pro', 'career']
             },
             about: {
                 profession: 'Web Developer, Software Engineer, Graphic Designer, and AI-Powered Applications Developer',
-                passion: 'Technology innovation and creating impactful solutions',
-                role: 'Vice President of the Information Systems & Technology Students Association; won the 2026 election after launching a campaign for the position',
+                role: 'Vice President of the Information Systems & Technology Students Association (ISTSA)',
+                passion: 'turning real-world problems into practical, well-designed technology solutions',
                 tutor: 'C Programming Tutor',
-                trigger: ['about', 'who', 'yourself', 'what do you do', 'profession', 'career']
+                trigger: ['about', 'who is ortiz', 'who is he', 'tell me about', 'yourself', 'what does he do', 'what do you do', 'profession', 'background', 'bio', 'ortiz']
             },
             projects: {
-                compssaPortal: 'COMPSSA Portal - a role-based portal for the Computer Science Students\' Association to manage student registration, payment status, souvenir distribution, QR check-in, receipts, exports, and audit logs. Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.',
-                istConnect: 'IST Connect - a student platform for academic performance tracking, AI tutoring, quizzes, notes, student forums, direct messaging, and personalized study timetables. Built with React, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies.',
-                houseOfAura: 'House of Aura - a ready-to-wear fashion brand website for women who love feminine, playful, and flattering pieces. Features include shopping, FAQs, ordering, and contact. Built with HTML, CSS, and JavaScript.',
-                trigger: ['project', 'projects', 'portfolio', 'compssa', 'ist connect', 'house of aura', 'houseof aura', 'app', 'website']
+                compssaPortal: "COMPSSA Portal — a role-based web app for the Computer Science Students' Association to manage registration, payment status, souvenirs, QR check-in, receipts, exports, and audit logs. Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.",
+                istConnect: 'IST Connect — a student platform for academic tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables. Built with React 19, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA.\nLive site: https://ist-connect.vercel.app/',
+                houseOfAura: 'House of Aura — a ready-to-wear fashion brand website with shopping, FAQs, ordering, and contact flows. Built with HTML, CSS, and JavaScript.\nLive site: https://www.houseofaura.online/',
+                trigger: ['project', 'projects', 'portfolio', 'built', 'created', 'compssa', 'ist connect', 'ist-connect', 'house of aura', 'houseofaura', 'aura', 'fashion', 'website', 'websites', 'app', 'apps']
             }
         };
 
         this.chatbox = document.getElementById('chatbot-messages');
         this.input = document.getElementById('chatbot-input');
         this.sendBtn = document.getElementById('chatbot-send');
-        this.toggleBtn = document.getElementById('chatbot-toggle');
+        this.headerToggleBtn = document.querySelector('.chatbot-toggle-btn');
         this.closeBtn = document.querySelector('.chatbot-close');
         this.container = document.querySelector('.chatbot-container');
         this.hasOpenedBefore = false;
@@ -465,46 +466,51 @@ class TranquilityChatbot {
             this.sendBtn.addEventListener('click', () => this.handleUserMessage());
         }
         if (this.input) {
-            this.input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') this.handleUserMessage();
+            this.input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    this.handleUserMessage();
+                }
             });
         }
-        
-        // Toggle chatbot on header button click
-        const chatbotHeader = document.querySelector('.chatbot-toggle-btn');
-        if (chatbotHeader) {
-            chatbotHeader.addEventListener('click', () => this.toggleChatbot());
+        if (this.headerToggleBtn) {
+            this.headerToggleBtn.addEventListener('click', () => this.toggleChatbot());
         }
-        this.headerToggleBtn = chatbotHeader;
-        
-        if (this.toggleBtn) {
-            this.toggleBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                this.toggleChatbot();
-            });
-        }
-
         if (this.closeBtn) {
             this.closeBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 this.closeChatbot();
             });
         }
+        if (this.container) {
+            this.container.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !this.container.classList.contains('minimized')) {
+                    this.closeChatbot();
+                    if (this.headerToggleBtn) this.headerToggleBtn.focus();
+                }
+            });
+        }
+    }
+
+    hasMatch(message, triggers) {
+        return triggers.some((phrase) => {
+            const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp(`\\b${escaped}\\b`, 'i').test(message);
+        });
     }
 
     toggleChatbot() {
+        if (!this.container) return;
         const isMinimized = this.container.classList.toggle('minimized');
         if (this.headerToggleBtn) {
             this.headerToggleBtn.setAttribute('aria-expanded', String(!isMinimized));
         }
-        
+
         if (!isMinimized) {
-            // Expanded - show welcome message if first time opened
             if (!this.hasOpenedBefore) {
                 this.addWelcomeMessage();
                 this.hasOpenedBefore = true;
             }
-            // Focus input when opened
             if (this.input) {
                 setTimeout(() => this.input.focus(), 300);
             }
@@ -522,37 +528,45 @@ class TranquilityChatbot {
 
     addWelcomeMessage() {
         setTimeout(() => {
-            this.displayMessage('Welcome! I\'m Tranquility, an AI assistant here to answer questions about Ortiz. Ask me about his education, experience, skills, projects, leadership, contact details, or CV.', 'bot');
-        }, 500);
+            this.displayMessage(
+                "Hey there! I'm Tranquility, Ortiz's portfolio assistant.\n\n" +
+                "I'd love to help you learn about his projects, skills, experience, education, contact info, or grab a print-ready CV. What would you like to know?",
+                'bot'
+            );
+        }, 400);
     }
 
     handleUserMessage() {
+        if (!this.input) return;
         const userMessage = this.input.value.trim();
         if (!userMessage) return;
 
         this.displayMessage(userMessage, 'user');
         this.input.value = '';
-
-        // Show typing indicator
         this.showTypingIndicator();
 
-        // Simulate typing with a longer delay for natural feel
         setTimeout(() => {
             this.removeTypingIndicator();
-            const botResponse = this.generateResponse(userMessage);
-            this.displayMessage(botResponse, 'bot');
-        }, 800);
+            const reply = this.generateResponse(userMessage);
+            this.displayMessage(reply.text, 'bot');
+            if (reply.showCv) {
+                this.displayCvAction();
+            }
+        }, 650);
     }
 
     showTypingIndicator() {
+        if (!this.chatbox) return;
+        this.removeTypingIndicator();
         const typingDiv = document.createElement('div');
         typingDiv.className = 'chatbot-message bot-message typing-indicator';
         typingDiv.id = 'typing-indicator';
-        
+        typingDiv.setAttribute('aria-label', 'Tranquility is typing');
+
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
         contentDiv.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
-        
+
         typingDiv.appendChild(contentDiv);
         this.chatbox.appendChild(typingDiv);
         this.chatbox.scrollTop = this.chatbox.scrollHeight;
@@ -566,68 +580,103 @@ class TranquilityChatbot {
     }
 
     generateResponse(userMessage) {
-        const message = userMessage.toLowerCase();
+        const message = userMessage.toLowerCase().trim();
 
-        // CV generation
-        if (/(create|generate|make|build|download|show).*(cv|resume)|\b(cv|resume)\b/.test(message)) {
-            this.displayCvAction();
-            return 'I can create a professional CV from the information on this website. Use the button below to open a print-ready version, then choose “Save as PDF” or print it.';
+        // 1. CV generation
+        if (/\b(cv|resume|curriculum vitae)\b/.test(message)) {
+            return {
+                text: "Sure thing! I've put together a clean, print-ready CV using Ortiz's portfolio details. Tap the button below to open it, then pick \"Save as PDF\" or print it.",
+                showCv: true
+            };
         }
 
-        // Greeting responses
-        if (this.knowledgeBase.greetings.some(greeting => message.includes(greeting))) {
-            return 'Hello! I\'m Tranquility. I\'m here to answer questions about Ortiz. What would you like to know?';
-        }
-
-        // Education
-        if (this.knowledgeBase.education.trigger.some(word => message.includes(word))) {
-            return `📚 Education:\n\n${this.knowledgeBase.education.current}\n\nPrevious education: ${this.knowledgeBase.education.previous}`;
-        }
-
-        // Skills
-        if (this.knowledgeBase.skills.trigger.some(word => message.includes(word))) {
-            return `💻 Skills & Expertise:\n\nProgramming: ${this.knowledgeBase.skills.programming.join(', ')}\n\nDesign: ${this.knowledgeBase.skills.design.join(', ')}\n\nSpecializations: ${this.knowledgeBase.skills.specializations.join(', ')}`;
-        }
-
-        // Projects
-        if (this.knowledgeBase.projects.trigger.some(word => message.includes(word))) {
-            if (message.includes('compssa')) {
-                return `COMPSSA Portal:\n\n${this.knowledgeBase.projects.compssaPortal}`;
+        // 2. Projects
+        if (this.hasMatch(message, this.knowledgeBase.projects.trigger)) {
+            if (/\bcompssa\b/i.test(message)) {
+                return { text: `Here's a quick look at COMPSSA Portal:\n\n${this.knowledgeBase.projects.compssaPortal}\n\nLet me know if you'd like to hear about another project!` };
             }
-            if (message.includes('ist connect') || (message.includes('student') && message.includes('app'))) {
-                return `IST Connect:\n\n${this.knowledgeBase.projects.istConnect}`;
+            if (/\bist[\s-]?connect\b/i.test(message) || (/\bstudent\b/i.test(message) && /\b(app|portal|platform)\b/i.test(message))) {
+                return { text: `Here's a quick look at IST Connect:\n\n${this.knowledgeBase.projects.istConnect}\n\nHappy to share his other projects too!` };
             }
-            if (message.includes('house') || message.includes('aura') || message.includes('fashion')) {
-                return `House of Aura:\n\n${this.knowledgeBase.projects.houseOfAura}`;
+            if (/\b(house of aura|houseofaura|aura|fashion)\b/i.test(message)) {
+                return { text: `Here's a quick look at House of Aura:\n\n${this.knowledgeBase.projects.houseOfAura}\n\nWant to check out another project or get in touch with Ortiz?` };
             }
-            return `Projects:\n\n${this.knowledgeBase.projects.compssaPortal}\n\n${this.knowledgeBase.projects.istConnect}\n\n${this.knowledgeBase.projects.houseOfAura}`;
+            return {
+                text: `Ortiz has built some exciting projects:\n\n1. ${this.knowledgeBase.projects.compssaPortal}\n\n2. ${this.knowledgeBase.projects.istConnect}\n\n3. ${this.knowledgeBase.projects.houseOfAura}\n\nAsk me about any one of them if you'd like more details!`
+            };
         }
 
-        // Experience
-        if (this.knowledgeBase.experience.trigger.some(word => message.includes(word))) {
-            return `💼 Experience & Involvement:\n\n${this.knowledgeBase.experience.vicePresident}\n\n${this.knowledgeBase.experience.istsa}\n\n${this.knowledgeBase.experience.agentcon}\n\n${this.knowledgeBase.experience.telecel}\n\n${this.knowledgeBase.experience.tutor}`;
+        // 3. Education
+        if (this.hasMatch(message, this.knowledgeBase.education.trigger)) {
+            return {
+                text: `Here's Ortiz's education background:\n\nCurrent: ${this.knowledgeBase.education.current}\n\nPrevious: ${this.knowledgeBase.education.previous}\n\nAnything else you'd like to explore?`
+            };
         }
 
-        // About/Who
-        if (this.knowledgeBase.about.trigger.some(word => message.includes(word))) {
-            return `👤 About Lodonu:\n\nProfession: ${this.knowledgeBase.about.profession}\n\nCurrent Role: ${this.knowledgeBase.about.role}\n\nPassion: ${this.knowledgeBase.about.passion}\n\nAlso serves as a ${this.knowledgeBase.about.tutor}`;
+        // 4. Skills
+        if (this.hasMatch(message, this.knowledgeBase.skills.trigger)) {
+            return {
+                text: `Here's what Ortiz works with:\n\nProgramming: ${this.knowledgeBase.skills.programming.join(', ')}\n\nDesign: ${this.knowledgeBase.skills.design.join(', ')}\n\nSpecializations: ${this.knowledgeBase.skills.specializations.join(', ')}\n\nHe also builds full-stack apps with React, TypeScript, Next.js, Tailwind CSS, and Firebase.`
+            };
         }
 
-        // Contact info
-        if (message.includes('contact') || message.includes('email') || message.includes('phone') || message.includes('whatsapp') || message.includes('message')) {
-            return '📧 Contact Information:\n\nEmail: latsuortiz@gmail.com\nPhone: +233 206 778 550\nWhatsApp: https://wa.me/233538954111\nLocation: Accra, Ghana\n\nYou can also find Ortiz on LinkedIn and Instagram!';
+        // 5. Experience & Leadership
+        if (this.hasMatch(message, this.knowledgeBase.experience.trigger)) {
+            return {
+                text: `Here's a snapshot of Ortiz's experience & leadership:\n\n• ${this.knowledgeBase.experience.vicePresident}\n\n• ${this.knowledgeBase.experience.istsa}\n\n• ${this.knowledgeBase.experience.tutor}\n\n• ${this.knowledgeBase.experience.agentcon}\n\n• ${this.knowledgeBase.experience.telecel}`
+            };
         }
 
-        // Name
-        if (message.includes('name') || message.includes('you are') || message.includes('who are you')) {
-            return `I'm Tranquility, an AI assistant. I'm here to help answer questions about Ortiz - his education, career, experience, and skills.`;
+        // 6. Contact info
+        if (this.hasMatch(message, ['contact', 'email', 'phone', 'call', 'number', 'whatsapp', 'reach', 'hire', 'message', 'linkedin', 'instagram', 'twitter', 'social'])) {
+            return {
+                text: "You can reach Ortiz anytime here:\n\nEmail: latsuortiz@gmail.com\nPhone: +233 206 778 550\nWhatsApp: https://wa.me/233538954111\nLocation: Accra, Ghana\n\nYou can also find him on LinkedIn, Instagram (@ortiz.oal), and X (@Ortiz_oal). He'd be glad to hear from you!"
+            };
         }
 
-        // Default response for out-of-scope questions
-        return `I'm only permitted to answer questions about Ortiz, his education, career, experience, and skills. Please feel free to ask me about those topics! 😊`;
+        // 7. About Ortiz
+        if (this.hasMatch(message, this.knowledgeBase.about.trigger)) {
+            return {
+                text: `Glad you asked! Here's a quick intro about Ortiz:\n\nHe's a ${this.knowledgeBase.about.profession}, currently serving as ${this.knowledgeBase.about.role}, and he also works as a ${this.knowledgeBase.about.tutor}.\n\nHe's passionate about ${this.knowledgeBase.about.passion}. Want to check out his projects or skills?`
+            };
+        }
+
+        // 8. Who is Tranquility
+        if (/\b(your name|who are you|what are you|tranquility)\b/i.test(message)) {
+            return {
+                text: "I'm Tranquility — Ortiz's friendly portfolio assistant! I'm here to help you explore his projects, skills, experience, education, contact info, or create a printable CV."
+            };
+        }
+
+        // 9. Greetings
+        if (this.hasMatch(message, this.knowledgeBase.greetings)) {
+            return {
+                text: "Hey! Nice to meet you — I'm Tranquility. How can I help you learn about Ortiz today? You can ask about his projects, skills, experience, education, contact details, or CV."
+            };
+        }
+
+        // 10. Thanks
+        if (this.hasMatch(message, this.knowledgeBase.thanks)) {
+            return {
+                text: "You're very welcome! Feel free to ask if anything else comes up, or use the Contact section to message Ortiz directly."
+            };
+        }
+
+        // 11. Goodbye
+        if (this.hasMatch(message, this.knowledgeBase.goodbye)) {
+            return {
+                text: "Take care, and thanks for stopping by Ortiz's portfolio! Come back anytime you'd like to chat."
+            };
+        }
+
+        // Honest friendly fallback when it cannot answer
+        return {
+            text: "Sorry, I don't have the answer to that one yet! I can only help with questions about Ortiz's projects, skills, experience, education, contact details, or CV.\n\nIf you'd like to ask him directly, feel free to email latsuortiz@gmail.com or message him on WhatsApp (https://wa.me/233538954111)."
+        };
     }
 
     displayMessage(message, sender) {
+        if (!this.chatbox) return;
         const messageDiv = document.createElement('div');
         messageDiv.className = `chatbot-message ${sender}-message`;
 
@@ -637,12 +686,11 @@ class TranquilityChatbot {
 
         messageDiv.appendChild(contentDiv);
         this.chatbox.appendChild(messageDiv);
-
-        // Scroll to bottom
         this.chatbox.scrollTop = this.chatbox.scrollHeight;
     }
 
     displayCvAction() {
+        if (!this.chatbox) return;
         const actionDiv = document.createElement('div');
         actionDiv.className = 'chatbot-message bot-message cv-action-message';
         const contentDiv = document.createElement('div');
@@ -650,7 +698,7 @@ class TranquilityChatbot {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'cv-download-btn';
-        button.innerHTML = '<i class="fas fa-file-arrow-down"></i> Open professional CV';
+        button.innerHTML = '<i class="fas fa-file-arrow-down" aria-hidden="true"></i> Open professional CV';
         button.addEventListener('click', () => this.openCvWindow());
         contentDiv.appendChild(button);
         actionDiv.appendChild(contentDiv);
@@ -667,7 +715,7 @@ class TranquilityChatbot {
         <h2>Professional Profile</h2><p>Level 300 Applied Informatics student and software-focused web developer who builds responsive digital products with React, TypeScript, JavaScript, Firebase, and SQL. Combines software development, UI/UX design, technical communication, leadership, and C programming instruction to deliver practical solutions and support user-focused outcomes.</p>
         <h2>Education</h2><div class="item"><h3>Accra Technical University</h3><div class="muted">B.Tech in Applied Informatics - Level 300 (In Progress)</div><div>Focus: software development, database management, systems design, and emerging technologies.</div></div><div class="item"><h3>Keta Senior High School</h3><div class="muted">General Science</div></div>
         <h2>Experience & Leadership</h2><div class="item"><h3>Vice President</h3><div class="muted">Information Systems & Technology Students Association - Current</div><ul><li>Built partnerships with other student associations to strengthen cross-organization collaboration.</li><li>Coordinated committee activities, delegated responsibilities, and supported timely execution.</li><li>Organized student-benefit programs using stakeholder communication and project coordination.</li></ul></div><div class="item"><h3>Public Relations Officer</h3><div class="muted">Information Systems & Technology Students Association - Previous</div><ul><li>Led communications and community engagement initiatives for a student technology association.</li><li>Managed social media content and digital marketing to improve organizational visibility.</li></ul></div><div class="item"><h3>Programming Tutor</h3><div class="muted">C Programming Language - Ongoing</div><ul><li>Teach programming fundamentals, problem solving, debugging, and core C programming concepts.</li><li>Develop practical exercises and provide one-to-one mentoring to support learner progress.</li></ul></div><div class="item"><h3>Event Coordinator & Attendee Support</h3><div class="muted">AgentCon Volunteer - 2025</div><div>Supported event coordination, attendee communication, and on-site operations.</div></div><div class="item"><h3>Customer Service Representative</h3><div class="muted">Telecel Ghana - 2025</div><div>Resolved customer inquiries through clear communication, service knowledge, and structured problem solving.</div></div>
-        <h2>Projects</h2><div class="item"><h3>COMPSSA Portal</h3><div>Built a role-based portal for the Computer Science Students' Association to manage student registration, payment status, souvenir distribution, QR check-in, receipts, CSV/Excel exports, and audit logs using Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.</div></div><div class="item"><h3>IST Connect</h3><div>Built a student platform for academic performance tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables using React, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies.</div></div><div class="item"><h3>House of Aura</h3><div>Designed and developed a responsive ready-to-wear fashion brand website with HTML, CSS, and JavaScript, including shopping, FAQs, ordering, and contact features.</div></div>
+        <h2>Projects</h2><div class="item"><h3>COMPSSA Portal</h3><div>Built a role-based portal for the Computer Science Students' Association to manage student registration, payment status, souvenir distribution, QR check-in, receipts, CSV/Excel exports, and audit logs using Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.</div></div><div class="item"><h3>IST Connect</h3><div>Built a student platform for academic performance tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables using React 19, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies. (ist-connect.vercel.app)</div></div><div class="item"><h3>House of Aura</h3><div>Designed and developed a responsive ready-to-wear fashion brand website with HTML, CSS, and JavaScript, including shopping, FAQs, ordering, and contact features. (houseofaura.online)</div></div>
         <h2>Skills</h2><p class="skills">C, C++, HTML, CSS, JavaScript, SQL, React, TypeScript, Firebase, Tailwind CSS, Graphic Design, UI/UX Design, Branding, Artificial Intelligence, Problem Solving, Microsoft Office</p>
         <h2>Professional Links</h2><p>LinkedIn: linkedin.com/in/lodonu-atsu-ortiz-009194355<br>Instagram: instagram.com/ortiz.oal<br>X: x.com/Ortiz_oal<br>WhatsApp: wa.me/233538954111</p></body></html>`);
         cvWindow.document.close();
@@ -680,17 +728,3 @@ class TranquilityChatbot {
 document.addEventListener('DOMContentLoaded', () => {
     new TranquilityChatbot();
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-

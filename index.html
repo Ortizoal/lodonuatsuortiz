@@ -54,10 +54,7 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#home" class="logo" aria-label="Ortiz home">
-                <span class="logo-icon" aria-hidden="true">O</span>
-                <span class="logo-text">Ortiz</span>
-            </a>
+            <a href="#home" class="logo" aria-label="Ortiz home"><span class="logo-text">Ortiz<span class="logo-dot" aria-hidden="true">.</span></span></a>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -542,10 +539,10 @@
                 <i class="fas fa-xmark" aria-hidden="true"></i>
             </button>
         </div>
-        <div id="chatbot-messages" class="chatbot-messages"></div>
+        <div id="chatbot-messages" class="chatbot-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
         <div class="chatbot-input-area">
             <input type="text" id="chatbot-input" placeholder="Ask me about Ortiz..." aria-label="Ask me about Ortiz" class="chatbot-input">
-            <button id="chatbot-send" class="chatbot-send">Send</button>
+            <button type="button" id="chatbot-send" class="chatbot-send" aria-label="Send message"><i class="fas fa-paper-plane" aria-hidden="true"></i></button>
         </div>
     </div>
 
