@@ -443,10 +443,10 @@ class TranquilityChatbot {
                 trigger: ['about', 'who is ortiz', 'who is he', 'tell me about', 'yourself', 'what does he do', 'what do you do', 'profession', 'background', 'bio', 'ortiz']
             },
             projects: {
-                compssaPortal: "COMPSSA Portal — a role-based web app for the Computer Science Students' Association to manage registration, payment status, souvenirs, QR check-in, receipts, exports, and audit logs. Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.",
+                istsaRegistration: "ISTSA Registration — a role-based web app for student registration, payment status, souvenirs, QR check-in, receipts, exports, and audit logs. Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.",
                 istConnect: 'IST Connect — a student platform for academic tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables. Built with React 19, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA.\nLive site: https://ist-connect.vercel.app/',
                 houseOfAura: 'House of Aura — a ready-to-wear fashion brand website with shopping, FAQs, ordering, and contact flows. Built with HTML, CSS, and JavaScript.\nLive site: https://www.houseofaura.online/',
-                trigger: ['project', 'projects', 'portfolio', 'built', 'created', 'compssa', 'ist connect', 'ist-connect', 'house of aura', 'houseofaura', 'aura', 'fashion', 'website', 'websites', 'app', 'apps']
+                trigger: ['project', 'projects', 'portfolio', 'built', 'created', 'house of aura', 'houseofaura', 'aura', 'fashion', 'ist connect', 'ist-connect', 'istsa registration', 'registration', 'compssa', 'website', 'websites', 'app', 'apps']
             }
         };
 
@@ -592,17 +592,17 @@ class TranquilityChatbot {
 
         // 2. Projects
         if (this.hasMatch(message, this.knowledgeBase.projects.trigger)) {
-            if (/\bcompssa\b/i.test(message)) {
-                return { text: `Here's a quick look at COMPSSA Portal:\n\n${this.knowledgeBase.projects.compssaPortal}\n\nLet me know if you'd like to hear about another project!` };
+            if (/\b(house of aura|houseofaura|aura|fashion)\b/i.test(message)) {
+                return { text: `Here's a quick look at House of Aura:\n\n${this.knowledgeBase.projects.houseOfAura}\n\nWant to check out another project or get in touch with Ortiz?` };
             }
             if (/\bist[\s-]?connect\b/i.test(message) || (/\bstudent\b/i.test(message) && /\b(app|portal|platform)\b/i.test(message))) {
                 return { text: `Here's a quick look at IST Connect:\n\n${this.knowledgeBase.projects.istConnect}\n\nHappy to share his other projects too!` };
             }
-            if (/\b(house of aura|houseofaura|aura|fashion)\b/i.test(message)) {
-                return { text: `Here's a quick look at House of Aura:\n\n${this.knowledgeBase.projects.houseOfAura}\n\nWant to check out another project or get in touch with Ortiz?` };
+            if (/\b(istsa registration|registration|compssa)\b/i.test(message)) {
+                return { text: `Here's a quick look at ISTSA Registration:\n\n${this.knowledgeBase.projects.istsaRegistration}\n\nLet me know if you'd like to hear about another project!` };
             }
             return {
-                text: `Ortiz has built some exciting projects:\n\n1. ${this.knowledgeBase.projects.compssaPortal}\n\n2. ${this.knowledgeBase.projects.istConnect}\n\n3. ${this.knowledgeBase.projects.houseOfAura}\n\nAsk me about any one of them if you'd like more details!`
+                text: `Ortiz has built some exciting projects:\n\n1. ${this.knowledgeBase.projects.houseOfAura}\n\n2. ${this.knowledgeBase.projects.istConnect}\n\n3. ${this.knowledgeBase.projects.istsaRegistration}\n\nAsk me about any one of them if you'd like more details!`
             };
         }
 
@@ -715,7 +715,7 @@ class TranquilityChatbot {
         <h2>Professional Profile</h2><p>Level 300 Applied Informatics student and software-focused web developer who builds responsive digital products with React, TypeScript, JavaScript, Firebase, and SQL. Combines software development, UI/UX design, technical communication, leadership, and C programming instruction to deliver practical solutions and support user-focused outcomes.</p>
         <h2>Education</h2><div class="item"><h3>Accra Technical University</h3><div class="muted">B.Tech in Applied Informatics - Level 300 (In Progress)</div><div>Focus: software development, database management, systems design, and emerging technologies.</div></div><div class="item"><h3>Keta Senior High School</h3><div class="muted">General Science</div></div>
         <h2>Experience & Leadership</h2><div class="item"><h3>Vice President</h3><div class="muted">Information Systems & Technology Students Association - Current</div><ul><li>Built partnerships with other student associations to strengthen cross-organization collaboration.</li><li>Coordinated committee activities, delegated responsibilities, and supported timely execution.</li><li>Organized student-benefit programs using stakeholder communication and project coordination.</li></ul></div><div class="item"><h3>Public Relations Officer</h3><div class="muted">Information Systems & Technology Students Association - Previous</div><ul><li>Led communications and community engagement initiatives for a student technology association.</li><li>Managed social media content and digital marketing to improve organizational visibility.</li></ul></div><div class="item"><h3>Programming Tutor</h3><div class="muted">C Programming Language - Ongoing</div><ul><li>Teach programming fundamentals, problem solving, debugging, and core C programming concepts.</li><li>Develop practical exercises and provide one-to-one mentoring to support learner progress.</li></ul></div><div class="item"><h3>Event Coordinator & Attendee Support</h3><div class="muted">AgentCon Volunteer - 2025</div><div>Supported event coordination, attendee communication, and on-site operations.</div></div><div class="item"><h3>Customer Service Representative</h3><div class="muted">Telecel Ghana - 2025</div><div>Resolved customer inquiries through clear communication, service knowledge, and structured problem solving.</div></div>
-        <h2>Projects</h2><div class="item"><h3>COMPSSA Portal</h3><div>Built a role-based portal for the Computer Science Students' Association to manage student registration, payment status, souvenir distribution, QR check-in, receipts, CSV/Excel exports, and audit logs using Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.</div></div><div class="item"><h3>IST Connect</h3><div>Built a student platform for academic performance tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables using React 19, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies. (ist-connect.vercel.app)</div></div><div class="item"><h3>House of Aura</h3><div>Designed and developed a responsive ready-to-wear fashion brand website with HTML, CSS, and JavaScript, including shopping, FAQs, ordering, and contact features. (houseofaura.online)</div></div>
+        <h2>Projects</h2><div class="item"><h3>House of Aura</h3><div>Designed and developed a responsive ready-to-wear fashion brand website with HTML, CSS, and JavaScript, including shopping, FAQs, ordering, and contact features. (houseofaura.online)</div></div><div class="item"><h3>IST Connect</h3><div>Built a student platform for academic performance tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables using React 19, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies. (ist-connect.vercel.app)</div></div><div class="item"><h3>ISTSA Registration</h3><div>Built a role-based portal for student registration, payment status, souvenir distribution, QR check-in, receipts, CSV/Excel exports, and audit logs using Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.</div></div>
         <h2>Skills</h2><p class="skills">C, C++, HTML, CSS, JavaScript, SQL, React, TypeScript, Firebase, Tailwind CSS, Graphic Design, UI/UX Design, Branding, Artificial Intelligence, Problem Solving, Microsoft Office</p>
         <h2>Professional Links</h2><p>LinkedIn: linkedin.com/in/lodonu-atsu-ortiz-009194355<br>Instagram: instagram.com/ortiz.oal<br>X: x.com/Ortiz_oal<br>WhatsApp: wa.me/233538954111</p></body></html>`);
         cvWindow.document.close();
