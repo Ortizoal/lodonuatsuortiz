@@ -51,7 +51,6 @@ function setView(viewClass, targetId = null) {
         'view-experience-only',
         'view-education-only',
         'view-projects-only'
-        ,'view-services-only'
     ];
 
     document.body.classList.remove(...views);
@@ -95,10 +94,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             setView('view-projects-only', 'projects');
             return;
         }
-        if (targetId === 'services') {
-            setView('view-services-only', 'services');
-            return;
-        }
         if (targetId === 'contact') {
             setView('view-contact-only', 'contact');
             return;
@@ -130,27 +125,6 @@ if (heroGetInTouch) {
 
 // Contact Form Handler
 const contactForm = document.getElementById('contactForm');
-const paystackButton = document.getElementById('paystackButton');
-if (paystackButton) {
-    paystackButton.addEventListener('click', async () => {
-        const email = document.getElementById('email')?.value.trim();
-        const amount = document.getElementById('depositAmount')?.value;
-        const subject = document.getElementById('subject')?.value.trim();
-        if (!email || !amount) return showSuccessMessage('Enter your email and agreed deposit amount first.');
-        paystackButton.disabled = true;
-        paystackButton.textContent = 'Preparing secure checkout...';
-        try {
-            const response = await fetch('/api/paystack/initialize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, amount, projectType: subject }) });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error || 'Unable to start payment');
-            window.location.href = data.authorization_url;
-        } catch (error) {
-            window.alert(`Paystack checkout error: ${error.message}`);
-            paystackButton.disabled = false;
-            paystackButton.textContent = 'Pay project deposit';
-        }
-    });
-}
 if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -175,21 +149,8 @@ if (contactForm) {
     });
 }
 
-// Start-project CTA: open the inquiry form ready for a project brief.
-const startProjectButton = document.querySelector('.start-project-btn');
-if (startProjectButton) {
-    startProjectButton.addEventListener('click', (e) => {
-        e.preventDefault();
-        setView('view-contact-only', 'contact');
-        const subject = document.getElementById('subject');
-        const name = document.getElementById('name');
-        if (subject && !subject.value) subject.value = 'New website or web application project';
-        setTimeout(() => name?.focus(), 500);
-    });
-}
-
 // Success Message
-function showSuccessMessage(text = 'Thank you! I\'ll get back to you soon.') {
+function showSuccessMessage() {
     const message = document.createElement('div');
     message.style.cssText = `
         position: fixed;
@@ -204,7 +165,7 @@ function showSuccessMessage(text = 'Thank you! I\'ll get back to you soon.') {
         animation: slideInRight 0.5s ease;
         font-weight: 600;
     `;
-    message.textContent = `✓ ${text}`;
+    message.textContent = '✓ Thank you! I\'ll get back to you soon.';
     document.body.appendChild(message);
 
     setTimeout(() => {
