@@ -9,6 +9,7 @@
     <meta name="author" content="Ortiz Atsu Lodonu">
     <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="https://ortizatsulodonu.site/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230066cc'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='38' font-weight='700'%3EO%3C/text%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ortizatsulodonu.site/">
     <meta property="og:title" content="Ortiz Atsu Lodonu | Software Engineer & Web Developer">
@@ -65,14 +66,15 @@
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
+    <main>
     <!-- Home Section -->
     <section id="home" class="hero">
         <div class="hero-content">
@@ -175,7 +177,6 @@
                     <h3><i class="fas fa-brain"></i> Specializations</h3>
                     <ul class="skill-list">
                         <li><span class="skill-name">Artificial Intelligence</span><div class="skill-bar"><div class="skill-progress" style="width: 70%"></div></div></li>
-                        <li><span class="skill-name">Graphic Design</span><div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div></li>
                         <li><span class="skill-name">Microsoft Office</span><div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div></li>
                         <li><span class="skill-name">Problem Solving</span><div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div></li>
                     </ul>
@@ -216,10 +217,10 @@
                         <li>Collaborated with event team to ensure smooth operations</li>
                     </ul>
                     <div class="exp-gallery">
-                        <img src="agetcon1.jpg" alt="AgentCon Event 1" class="exp-image">
-                        <img src="agentcon2.jpg" alt="AgentCon Event 2" class="exp-image">
-                        <img src="agentcon3.jpg" alt="AgentCon Event 3" class="exp-image">
-                        <img src="agentcon4.jpg" alt="AgentCon Event 4" class="exp-image">
+                        <img src="agetcon1.jpg" alt="AgentCon Event 1" class="exp-image" loading="lazy">
+                        <img src="agentcon2.jpg" alt="AgentCon Event 2" class="exp-image" loading="lazy">
+                        <img src="agentcon3.jpg" alt="AgentCon Event 3" class="exp-image" loading="lazy">
+                        <img src="agentcon4.jpg" alt="AgentCon Event 4" class="exp-image" loading="lazy">
                     </div>
                 </div>
 
@@ -270,10 +271,10 @@
                         <li>Represent association at institutional events</li>
                     </ul>
                     <div class="exp-gallery">
-                        <img src="istsa pro1.jpg" alt="ISTSA Event 1" class="exp-image">
-                        <img src="istsa pro2.jpg" alt="ISTSA Event 2" class="exp-image">
-                        <img src="istsa pro3.jpg" alt="ISTSA Event 3" class="exp-image">
-                        <img src="istsa pro4.jpg" alt="ISTSA Event 4" class="exp-image">
+                        <img src="istsa pro1.jpg" alt="ISTSA Event 1" class="exp-image" loading="lazy">
+                        <img src="istsa pro2.jpg" alt="ISTSA Event 2" class="exp-image" loading="lazy">
+                        <img src="istsa pro3.jpg" alt="ISTSA Event 3" class="exp-image" loading="lazy">
+                        <img src="istsa pro4.jpg" alt="ISTSA Event 4" class="exp-image" loading="lazy">
                     </div>
                 </div>
 
@@ -483,13 +484,13 @@
                         <a href="https://wa.me/233538954111?text=Hello%20Ortiz%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="social-icon whatsapp" aria-label="WhatsApp">
                             <i class="fab fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/lodonu-atsu-ortiz-009194355/" target="_blank" rel="noopener noreferrer" class="social-icon linkedin">
+                        <a href="https://www.linkedin.com/in/lodonu-atsu-ortiz-009194355/" target="_blank" rel="noopener noreferrer" class="social-icon linkedin" aria-label="LinkedIn">
                             <i class="fab fa-linkedin"></i>
                         </a>
-                        <a href="https://www.instagram.com/ortiz.oal/" target="_blank" rel="noopener noreferrer" class="social-icon instagram">
+                        <a href="https://www.instagram.com/ortiz.oal/" target="_blank" rel="noopener noreferrer" class="social-icon instagram" aria-label="Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://x.com/Ortiz_oal" target="_blank" rel="noopener noreferrer" class="social-icon twitter">
+                        <a href="https://x.com/Ortiz_oal" target="_blank" rel="noopener noreferrer" class="social-icon twitter" aria-label="X">
                             <i class="fab fa-x-twitter"></i>
                         </a>
                     </div>
@@ -522,27 +523,27 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Chatbot Section -->
     <div id="chatbot-container" class="chatbot-container minimized">
-        <div class="chatbot-header chatbot-toggle-btn">
-            <div class="chatbot-title-area">
-                <div class="chatbot-robot-avatar">
-                    <i class="fas fa-robot chatbot-icon" style="color:rgb(255, 255, 255); padding-left: 2px;"></i>
-                </div>
-                <div class="chatbot-title-text">
-                    <h3>Tranquility</h3>
-                    <span>AI assistant</span>
-                </div>
-            </div>
-            <button type="button" class="chatbot-close" aria-label="Close chatbot">
-                <i class="fas fa-xmark"></i>
+        <div class="chatbot-header">
+            <button type="button" class="chatbot-title-area chatbot-toggle-btn" aria-label="Toggle Tranquility AI assistant" aria-expanded="false" aria-controls="chatbot-messages">
+                <span class="chatbot-robot-avatar" aria-hidden="true">
+                    <i class="fas fa-robot chatbot-icon"></i>
+                </span>
+                <span class="chatbot-title-text">
+                    <span class="chatbot-title-heading">Tranquility</span>
+                    <span class="chatbot-title-subtitle">AI assistant</span>
+                </span>
             </button>
-           
+            <button type="button" class="chatbot-close" aria-label="Close chatbot">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
         <div id="chatbot-messages" class="chatbot-messages"></div>
         <div class="chatbot-input-area">
-            <input type="text" id="chatbot-input" placeholder="Ask me about Ortiz..." class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Ask me about Ortiz..." aria-label="Ask me about Ortiz" class="chatbot-input">
             <button id="chatbot-send" class="chatbot-send">Send</button>
         </div>
     </div>

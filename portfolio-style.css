@@ -115,6 +115,9 @@ body {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
 }
 
 .bar {
@@ -1208,6 +1211,7 @@ body.view-projects-only section[data-reveal]:not(#projects) {
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 50%;
 }
 
 .chatbot-container.minimized .chatbot-title-text,
@@ -1250,6 +1254,14 @@ body.view-projects-only section[data-reveal]:not(#projects) {
     display: flex;
     align-items: center;
     gap: 10px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+    flex: 1;
 }
 
 .chatbot-title-text {
@@ -1258,13 +1270,15 @@ body.view-projects-only section[data-reveal]:not(#projects) {
     gap: 2px;
 }
 
-.chatbot-title-text h3 {
+.chatbot-title-heading {
+    display: block;
     margin: 0;
     font-size: 1.05rem;
     font-weight: 700;
 }
 
-.chatbot-title-text span {
+.chatbot-title-subtitle {
+    display: block;
     font-size: 0.78rem;
     opacity: 0.9;
 }
@@ -1286,6 +1300,8 @@ body.view-projects-only section[data-reveal]:not(#projects) {
 
 .chatbot-icon {
     font-size: 1.45rem;
+    color: #fff;
+    padding-left: 2px;
 }
 
 .chatbot-close:hover {

@@ -5,7 +5,8 @@ const navMenu = document.querySelector('.nav-menu');
 if (hamburger) {
     hamburger.addEventListener('click', () => {
         if (navMenu) {
-            navMenu.classList.toggle('active');
+            const isOpen = navMenu.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', String(isOpen));
         }
     });
 }
@@ -16,6 +17,9 @@ navLinks.forEach(link => {
     link.addEventListener('click', () => {
         if (navMenu) {
             navMenu.classList.remove('active');
+        }
+        if (hamburger) {
+            hamburger.setAttribute('aria-expanded', 'false');
         }
     });
 });
@@ -250,7 +254,7 @@ if (phoneLink && !navigator.userAgent.match(/Android|webOS|iPhone|iPad|iPod|Blac
     phoneLink.addEventListener('click', function(e) {
         if (!navigator.userAgent.match(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i)) {
             e.preventDefault();
-            const phone = '+233206047722';
+            const phone = '+233206778550';
             navigator.clipboard.writeText(phone).then(() => {
                 showNotification('Phone number copied to clipboard!');
             });
@@ -323,7 +327,9 @@ window.addEventListener('scroll', () => {
 // Add scroll to top button
 function createScrollToTopButton() {
     const button = document.createElement('button');
-    button.innerHTML = '↑';
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Scroll to top');
+    button.textContent = '↑';
     button.style.cssText = `
         position: fixed;
         bottom: 5rem;
@@ -418,9 +424,10 @@ class TranquilityChatbot {
                 trigger: ['about', 'who', 'yourself', 'what do you do', 'profession', 'career']
             },
             projects: {
+                compssaPortal: 'COMPSSA Portal - a role-based portal for the Computer Science Students\' Association to manage student registration, payment status, souvenir distribution, QR check-in, receipts, exports, and audit logs. Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.',
                 istConnect: 'IST Connect - a student platform for academic performance tracking, AI tutoring, quizzes, notes, student forums, direct messaging, and personalized study timetables. Built with React, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies.',
                 houseOfAura: 'House of Aura - a ready-to-wear fashion brand website for women who love feminine, playful, and flattering pieces. Features include shopping, FAQs, ordering, and contact. Built with HTML, CSS, and JavaScript.',
-                trigger: ['project', 'projects', 'portfolio', 'ist connect', 'house of aura', 'houseof aura', 'app', 'website']
+                trigger: ['project', 'projects', 'portfolio', 'compssa', 'ist connect', 'house of aura', 'houseof aura', 'app', 'website']
             }
         };
 
@@ -445,11 +452,12 @@ class TranquilityChatbot {
             });
         }
         
-        // Toggle chatbot on header click
+        // Toggle chatbot on header button click
         const chatbotHeader = document.querySelector('.chatbot-toggle-btn');
         if (chatbotHeader) {
             chatbotHeader.addEventListener('click', () => this.toggleChatbot());
         }
+        this.headerToggleBtn = chatbotHeader;
         
         if (this.toggleBtn) {
             this.toggleBtn.addEventListener('click', (e) => {
@@ -467,9 +475,12 @@ class TranquilityChatbot {
     }
 
     toggleChatbot() {
-        this.container.classList.toggle('minimized');
+        const isMinimized = this.container.classList.toggle('minimized');
+        if (this.headerToggleBtn) {
+            this.headerToggleBtn.setAttribute('aria-expanded', String(!isMinimized));
+        }
         
-        if (!this.container.classList.contains('minimized')) {
+        if (!isMinimized) {
             // Expanded - show welcome message if first time opened
             if (!this.hasOpenedBefore) {
                 this.addWelcomeMessage();
@@ -485,6 +496,9 @@ class TranquilityChatbot {
     closeChatbot() {
         if (this.container) {
             this.container.classList.add('minimized');
+        }
+        if (this.headerToggleBtn) {
+            this.headerToggleBtn.setAttribute('aria-expanded', 'false');
         }
     }
 
@@ -559,13 +573,16 @@ class TranquilityChatbot {
 
         // Projects
         if (this.knowledgeBase.projects.trigger.some(word => message.includes(word))) {
+            if (message.includes('compssa')) {
+                return `COMPSSA Portal:\n\n${this.knowledgeBase.projects.compssaPortal}`;
+            }
             if (message.includes('ist connect') || (message.includes('student') && message.includes('app'))) {
                 return `IST Connect:\n\n${this.knowledgeBase.projects.istConnect}`;
             }
             if (message.includes('house') || message.includes('aura') || message.includes('fashion')) {
                 return `House of Aura:\n\n${this.knowledgeBase.projects.houseOfAura}`;
             }
-            return `Projects:\n\n${this.knowledgeBase.projects.istConnect}\n\n${this.knowledgeBase.projects.houseOfAura}`;
+            return `Projects:\n\n${this.knowledgeBase.projects.compssaPortal}\n\n${this.knowledgeBase.projects.istConnect}\n\n${this.knowledgeBase.projects.houseOfAura}`;
         }
 
         // Experience
@@ -580,7 +597,7 @@ class TranquilityChatbot {
 
         // Contact info
         if (message.includes('contact') || message.includes('email') || message.includes('phone') || message.includes('whatsapp') || message.includes('message')) {
-            return '📧 Contact Information:\n\nEmail: latsuortiz@gmail.com\nPhone: +233 206 047 722\nWhatsApp: https://wa.me/233538954111\nLocation: Accra, Ghana\n\nYou can also find Ortiz on LinkedIn and Instagram!';
+            return '📧 Contact Information:\n\nEmail: latsuortiz@gmail.com\nPhone: +233 206 778 550\nWhatsApp: https://wa.me/233538954111\nLocation: Accra, Ghana\n\nYou can also find Ortiz on LinkedIn and Instagram!';
         }
 
         // Name
@@ -628,14 +645,16 @@ class TranquilityChatbot {
         if (!cvWindow) return;
         cvWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Ortiz Atsu Lodonu - CV</title><style>
             body{font-family:Arial,sans-serif;color:#1f2937;max-width:850px;margin:32px auto;padding:0 32px;line-height:1.5}h1{margin:0 0 4px;color:#111827;font-size:30px}h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #2563eb;padding-bottom:5px;margin:22px 0 10px;color:#2563eb}h3{margin:10px 0 2px;font-size:15px}.muted{color:#4b5563}.contact{font-size:12px;margin-bottom:20px}.item{margin-bottom:12px}ul{margin:4px 0;padding-left:20px}li{margin-bottom:3px}.skills{line-height:1.8}@media print{body{margin:0 auto;padding:0 12px}}
-        </style></head><body><h1>Ortiz Atsu Lodonu</h1><div class="muted">Web Developer | Software Engineer | Graphic Designer | AI-Powered Applications Developer | C Programming Tutor</div><div class="contact">Accra, Ghana &nbsp; | &nbsp; latsuortiz@gmail.com &nbsp; | &nbsp; +233 206 047 722 &nbsp; | &nbsp; WhatsApp: wa.me/233538954111</div>
+        </style></head><body><h1>Ortiz Atsu Lodonu</h1><div class="muted">Web Developer | Software Engineer | Graphic Designer | AI-Powered Applications Developer | C Programming Tutor</div><div class="contact">Accra, Ghana &nbsp; | &nbsp; latsuortiz@gmail.com &nbsp; | &nbsp; +233 206 778 550 &nbsp; | &nbsp; WhatsApp: wa.me/233538954111</div>
         <h2>Professional Profile</h2><p>Level 300 Applied Informatics student and software-focused web developer who builds responsive digital products with React, TypeScript, JavaScript, Firebase, and SQL. Combines software development, UI/UX design, technical communication, leadership, and C programming instruction to deliver practical solutions and support user-focused outcomes.</p>
         <h2>Education</h2><div class="item"><h3>Accra Technical University</h3><div class="muted">B.Tech in Applied Informatics - Level 300 (In Progress)</div><div>Focus: software development, database management, systems design, and emerging technologies.</div></div><div class="item"><h3>Keta Senior High School</h3><div class="muted">General Science</div></div>
         <h2>Experience & Leadership</h2><div class="item"><h3>Vice President</h3><div class="muted">Information Systems & Technology Students Association - Current</div><ul><li>Built partnerships with other student associations to strengthen cross-organization collaboration.</li><li>Coordinated committee activities, delegated responsibilities, and supported timely execution.</li><li>Organized student-benefit programs using stakeholder communication and project coordination.</li></ul></div><div class="item"><h3>Public Relations Officer</h3><div class="muted">Information Systems & Technology Students Association - Previous</div><ul><li>Led communications and community engagement initiatives for a student technology association.</li><li>Managed social media content and digital marketing to improve organizational visibility.</li></ul></div><div class="item"><h3>Programming Tutor</h3><div class="muted">C Programming Language - Ongoing</div><ul><li>Teach programming fundamentals, problem solving, debugging, and core C programming concepts.</li><li>Develop practical exercises and provide one-to-one mentoring to support learner progress.</li></ul></div><div class="item"><h3>Event Coordinator & Attendee Support</h3><div class="muted">AgentCon Volunteer - 2025</div><div>Supported event coordination, attendee communication, and on-site operations.</div></div><div class="item"><h3>Customer Service Representative</h3><div class="muted">Telecel Ghana - 2025</div><div>Resolved customer inquiries through clear communication, service knowledge, and structured problem solving.</div></div>
-        <h2>Projects</h2><div class="item"><h3>IST Connect</h3><div>Built a student platform for academic performance tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables using React, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies.</div></div><div class="item"><h3>House of Aura</h3><div>Designed and developed a responsive ready-to-wear fashion brand website with HTML, CSS, and JavaScript, including shopping, FAQs, ordering, and contact features.</div></div>
+        <h2>Projects</h2><div class="item"><h3>COMPSSA Portal</h3><div>Built a role-based portal for the Computer Science Students' Association to manage student registration, payment status, souvenir distribution, QR check-in, receipts, CSV/Excel exports, and audit logs using Next.js 15, React 19, TypeScript, Tailwind CSS, Firebase, Firestore, and Vercel.</div></div><div class="item"><h3>IST Connect</h3><div>Built a student platform for academic performance tracking, AI tutoring, quizzes, notes, forums, direct messaging, and personalized study timetables using React, TypeScript, Vite, Tailwind CSS, Firebase, Gemini API, Recharts, and PWA technologies.</div></div><div class="item"><h3>House of Aura</h3><div>Designed and developed a responsive ready-to-wear fashion brand website with HTML, CSS, and JavaScript, including shopping, FAQs, ordering, and contact features.</div></div>
         <h2>Skills</h2><p class="skills">C, C++, HTML, CSS, JavaScript, SQL, React, TypeScript, Firebase, Tailwind CSS, Graphic Design, UI/UX Design, Branding, Artificial Intelligence, Problem Solving, Microsoft Office</p>
-        <h2>Professional Links</h2><p>LinkedIn: linkedin.com/in/lodonu-atsu-ortiz-009194355<br>Instagram: instagram.com/ortiz.oal<br>X: x.com/Ortiz_oal<br>WhatsApp: wa.me/233538954111</p><script>window.onload=()=>window.print();</script></body></html>`);
+        <h2>Professional Links</h2><p>LinkedIn: linkedin.com/in/lodonu-atsu-ortiz-009194355<br>Instagram: instagram.com/ortiz.oal<br>X: x.com/Ortiz_oal<br>WhatsApp: wa.me/233538954111</p></body></html>`);
         cvWindow.document.close();
+        cvWindow.focus();
+        setTimeout(() => cvWindow.print(), 250);
     }
 }
 
