@@ -3,7 +3,7 @@
 > Personal portfolio website for Ortiz Atsu Lodonu — Ghanaian software engineer, web developer, graphic designer, AI-powered applications developer, and Level 300 Applied Informatics student at Accra Technical University.
 
 ## Primary Pages
-- [Portfolio Home](https://ortizatsulodonu.site/): Single-page portfolio covering About, Skills, Experience, Projects (House of Aura, IST Connect, ISTSA Registration, Tranquilo), Education, Contact, and the Tranquility AI assistant.
+- [Portfolio Home](https://ortizatsulodonu.site/): Single-page portfolio covering About, Skills, Experience, Projects (Tranquilo, IST Connect, House of Aura, ISTSA Registration), Education, Contact, and the Tranquility AI assistant.
 
 ## Contact
 - Email: latsuortiz@gmail.com
